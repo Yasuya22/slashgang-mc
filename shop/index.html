@@ -78,7 +78,9 @@ img{max-width:100%;display:block;-webkit-user-drag:none;user-select:none}
 .rail{position:absolute;top:30px;left:0;height:100%;display:flex;will-change:transform;z-index:2}
 .hg{position:relative;width:var(--gap,128px);height:100%;flex:0 0 auto}
 .hg-in{position:absolute;left:50%;top:0;width:var(--gw,330px);margin-left:calc(var(--gw,330px) / -2);transform-origin:50% 22px;transition:filter .3s,opacity .3s;pointer-events:none}
-.hook{position:absolute;left:50%;top:6px;width:40px;margin-left:-20px;z-index:2}
+.hook{position:absolute;left:50%;top:4px;width:30px;margin-left:-15px;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.garm img{position:relative;z-index:1}
+
 .garm{position:relative;margin-top:44px;perspective:900px;pointer-events:none}
 .hit{position:absolute;left:50%;top:40px;width:var(--gap,128px);margin-left:calc(var(--gap,128px) / -2);height:calc(var(--gw,330px) * 1.05);background:none;border:0;padding:0;cursor:pointer;z-index:4;pointer-events:auto}
 .hit:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
@@ -178,6 +180,11 @@ footer a{color:var(--bone);text-decoration:none;margin-right:16px}
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="hgChrome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d5f63"/><stop offset=".35" stop-color="#f4f5f7"/><stop offset=".55" stop-color="#a9acb1"/><stop offset="1" stop-color="#3e4044"/></linearGradient>
+<linearGradient id="hgBrass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e4f18"/><stop offset=".45" stop-color="#f1cf7a"/><stop offset="1" stop-color="#7a5719"/></linearGradient>
+<symbol id="hgHook" viewBox="0 0 40 76"><path d="M20 74V24c0-6-12-6-12-14C8 4 13 1 20 1s12 4 12 9" fill="none" stroke="#1b1b1d" stroke-width="5" stroke-linecap="round" opacity=".35" transform="translate(1 1.5)"/><path d="M20 74V24c0-6-12-6-12-14C8 4 13 1 20 1s12 4 12 9" fill="none" stroke="url(#hgChrome)" stroke-width="3.6" stroke-linecap="round"/><path d="M18.6 72V25" stroke="#fff" stroke-width=".9" opacity=".7"/><rect x="15.5" y="50" width="9" height="9" rx="1.6" fill="url(#hgBrass)"/><rect x="16.5" y="51" width="2" height="7" fill="#fff" opacity=".45"/></symbol>
+</defs></svg>
 <div class="navbar" id="nav"><div class="wrap top">
   <a class="brand" href="../"><img src="../icon.png" alt="">Slash Gang</a>
   <nav class="navc" aria-label="ストア"><a href="#orbit">Orbit</a><a href="#rail">Hang Rail</a><a href="#shelf">Shelf</a><a href="#info">Info</a></nav>
@@ -325,8 +332,8 @@ var rail=$('railEl'),rw=$('railWrap'),items=[];
 (function(){
  var seq=[0,3,2,1,0,3,2,1,0,3,2,1,0,3,2,1];var html='';
  seq.forEach(function(pi,i){var p=PRODUCTS[pi];
-  html+='<div class="hg" data-p="'+pi+'"><div class="hg-in">'+
-  '<svg class="hook" viewBox="0 0 40 60" aria-hidden="true"><path d="M20 30V14a7 7 0 1 0-7-7" fill="none" stroke="#c9c3ba" stroke-width="2.4" stroke-linecap="round"/><path d="M4 44 20 30l16 14" fill="none" stroke="#7a4a2a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+  html+='<div class="hg g-'+p.group+'" data-p="'+pi+'"><div class="hg-in">'+
+  '<svg class="hook" viewBox="0 0 40 76" aria-hidden="true"><use href="#hgHook"/></svg>'+
   '<span class="tag"><span>'+(p.price?yen(p.price):'SOON')+'</span></span>'+
   '<div class="garm"><div class="g3"><img src="'+p.f+'" alt="" draggable="false"></div></div><button type="button" class="hit" aria-label="'+p.name+' '+t(p.color)+'"></button></div></div>'});
  rail.innerHTML=html;items=[].slice.call(rail.children);
