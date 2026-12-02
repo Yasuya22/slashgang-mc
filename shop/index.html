@@ -70,25 +70,19 @@ img{max-width:100%;display:block;-webkit-user-drag:none;user-select:none}
 .sec-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:24px}
 .sec-h h2{margin:8px 0 0;font:400 clamp(40px,6vw,70px)/.9 var(--f-mark)}
 .sec-h p{margin:0;max-width:30em;color:#bdb4a3;font-size:14px}
-.rail-wrap{position:relative;height:clamp(380px,52vw,560px);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.rail-wrap{--d:.44;position:relative;height:calc(var(--d) * 1200px + 60px);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .rail-wrap:active{cursor:grabbing}
-.rail-bar{position:absolute;left:0;right:0;top:46px;height:8px;background:linear-gradient(#cfc9c0,#7a746d 60%,#4a4541);box-shadow:0 6px 14px rgba(0,0,0,.6);z-index:1}
+.rail-bar{position:absolute;left:0;right:0;top:46px;height:8px;background:linear-gradient(#cfc9c0,#7a746d 60%,#4a4541);box-shadow:0 6px 14px rgba(0,0,0,.6);z-index:3}
 .rail-bar::before,.rail-bar::after{content:"";position:absolute;top:-36px;width:6px;height:40px;background:#6d6762}
 .rail-bar::before{left:8%}.rail-bar::after{right:8%}
 .rail{position:absolute;top:30px;left:0;height:100%;display:flex;will-change:transform;z-index:2}
-.hg{position:relative;width:var(--gap,250px);height:100%;flex:0 0 auto}
-.hg-in{position:absolute;left:50%;top:0;width:var(--gw,300px);margin-left:calc(var(--gw,300px) / -2);transform-origin:50% 18px;transition:filter .3s,opacity .3s;pointer-events:none}
-.hov{position:absolute;left:0;width:100%;top:calc(var(--gw,300px) * -130 / 900);height:calc(var(--gw,300px) * 1130 / 900);overflow:visible;pointer-events:none}
-.hov-b{z-index:0}.hov-f{z-index:2}
-.garm img{position:relative;z-index:1}
-
-.garm{position:relative;margin-top:calc(18px + var(--gw,300px) * 76 / 900);perspective:900px;pointer-events:none}
-.hit{position:absolute;left:50%;top:40px;width:var(--gap,250px);margin-left:calc(var(--gap,250px) / -2);height:calc(var(--gw,330px) * 1.05);background:none;border:0;padding:0;cursor:pointer;z-index:4;pointer-events:auto}
+.hg{position:relative;width:var(--gap,320px);height:100%;flex:0 0 auto}
+.hg-in{position:absolute;left:50%;top:3px;width:calc(var(--iw) * var(--d) * 1px);margin-left:calc(var(--iw) * var(--d) * var(--hx) * -1px);transform-origin:calc(var(--hx) * 100%) 0;transition:filter .3s,opacity .3s;pointer-events:none}
+.hang{display:block;width:100%;filter:drop-shadow(-8px 18px 16px rgba(0,0,0,.6));transition:filter .3s}
+.hg:hover .hang,.hg:focus-within .hang{filter:drop-shadow(-8px 18px 16px rgba(0,0,0,.6)) brightness(1.1)}
+.hit{position:absolute;left:calc(var(--hx) * 100%);top:40px;width:var(--gap,320px);margin-left:calc(var(--gap,320px) / -2);height:calc(var(--ih) * var(--d) * 1px - 40px);background:none;border:0;padding:0;cursor:pointer;z-index:4;pointer-events:auto}
 .hit:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
-.garm .g3{transform:rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-.garm img{width:100%;filter:drop-shadow(-10px 14px 14px rgba(0,0,0,.55))}
-.hg:hover .g3,.hg:focus-within .g3{--ry:-10deg}
-.tag{position:absolute;left:calc(50% + 14px);top:30px;z-index:3;transform-origin:50% 0;animation:tagsw 3.2s ease-in-out infinite;pointer-events:none}
+.tag{position:absolute;left:calc(var(--hx) * 100% + 22px);top:26px;z-index:3;transform-origin:50% 0;animation:tagsw 3.2s ease-in-out infinite;pointer-events:none}
 .tag::before{content:"";position:absolute;left:50%;top:-14px;width:1px;height:14px;background:#bbb}
 .tag span{display:block;background:var(--bone);color:#111;font:700 11px/1 var(--f-label);letter-spacing:.06em;padding:6px 7px 5px;border-radius:2px;box-shadow:0 3px 6px rgba(0,0,0,.4)}
 @keyframes tagsw{50%{transform:rotate(6deg)}}
@@ -166,6 +160,7 @@ footer a{color:var(--bone);text-decoration:none;margin-right:16px}
 .rv.in{opacity:1;transform:none}
 
 @media (max-width:900px){
+ .rail-wrap{--d:.38}.hg{--gap:270px}
  .navc{display:none}
  .pd{grid-template-columns:1fr;grid-template-rows:1fr auto;align-items:stretch;overflow-y:auto}
  .pd-stage{min-height:52svh}
@@ -175,7 +170,7 @@ footer a{color:var(--bone);text-decoration:none;margin-right:16px}
  .pd-panel h3{font-size:32px}
  .info{grid-template-columns:1fr}
 }
-@media (max-width:560px){.navr a.hide-sp{display:none}.hg{--gap:178px}.hg-in{--gw:220px}.face{width:62vw}}
+@media (max-width:560px){.navr a.hide-sp{display:none}.hg{--gap:215px}.rail-wrap{--d:.32}.face{width:62vw}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -277,16 +272,16 @@ footer a{color:var(--bone);text-decoration:none;margin-right:16px}
 */
 var SHIP={ja:'送料・発送日数は販売開始時にお知らせします。販売開始のお知らせはInstagramで行います。',en:'Shipping fees and times will be announced at launch. Follow our Instagram for the release.'};
 var PRODUCTS=[
- {id:'hoodie-black',group:'hoodie',name:'Samurai Skull Hoodie',color:{ja:'ブラック',en:'Black'},hex:'#111',price:0,f:'img/bk-f.webp',b:'img/bk-b.webp',
+ {id:'hoodie-black',hang:{src:'img/hang-bk-f.webp?v=3',w:845,h:1124,hx:0.4953},group:'hoodie',name:'Samurai Skull Hoodie',color:{ja:'ブラック',en:'Black'},hex:'#111',price:0,f:'img/bk-f.webp',b:'img/bk-b.webp',
   desc:{ja:'胸に「Slash Gang」ロゴ、背中にクラブを象徴するサムライスカルを大きくプリント。',en:'“Slash Gang” logo on the chest, the club’s samurai skull printed big on the back.'},
   sizes:['S','M','L','XL','XXL'],soldout:[],link:'',links:{}},
- {id:'hoodie-white',group:'hoodie',name:'Samurai Skull Hoodie',color:{ja:'ホワイト',en:'White'},hex:'#eee',price:0,f:'img/wh-f.webp?v=2',b:'img/wh-b.webp?v=2',
+ {id:'hoodie-white',hang:{src:'img/hang-wh-f.webp?v=3',w:890,h:1187,hx:0.5045},group:'hoodie',name:'Samurai Skull Hoodie',color:{ja:'ホワイト',en:'White'},hex:'#eee',price:0,f:'img/wh-f.webp?v=2',b:'img/wh-b.webp?v=2',
   desc:{ja:'胸に「Slash Gang」ロゴ、背中にクラブを象徴するサムライスカルを大きくプリント。',en:'“Slash Gang” logo on the chest, the club’s samurai skull printed big on the back.'},
   sizes:['S','M','L','XL','XXL'],soldout:[],link:'',links:{}},
- {id:'tee-black',group:'tee',name:'Helmet Skull Tee',color:{ja:'ブラック',en:'Black'},hex:'#111',price:0,f:'img/tb-f.webp',b:'img/tb-b.webp',
+ {id:'tee-black',hang:{src:'img/hang-tb-f.webp?v=3',w:804,h:1005,hx:0.4954},group:'tee',name:'Helmet Skull Tee',color:{ja:'ブラック',en:'Black'},hex:'#111',price:0,f:'img/tb-f.webp',b:'img/tb-b.webp',
   desc:{ja:'胸にヘルメットをかぶったスカルと血のしたたる2本の日本刀、背中の肩口に「Slash Gang」のロゴ。',en:'Helmeted skull with two blood-dripping katanas on the chest, “Slash Gang” across the shoulders on the back.'},
   sizes:['S','M','L','XL','XXL'],soldout:[],link:'',links:{}},
- {id:'tee-white',group:'tee',name:'Helmet Skull Tee',color:{ja:'ホワイト',en:'White'},hex:'#eee',price:0,f:'img/wht-f.webp',b:'img/wht-b.webp',
+ {id:'tee-white',hang:{src:'img/hang-wht-f.webp?v=3',w:794,h:1016,hx:0.5007},group:'tee',name:'Helmet Skull Tee',color:{ja:'ホワイト',en:'White'},hex:'#eee',price:0,f:'img/wht-f.webp',b:'img/wht-b.webp',
   desc:{ja:'胸にヘルメットをかぶったスカルと血のしたたる2本の日本刀、背中の肩口に「Slash Gang」のロゴ。',en:'Helmeted skull with two blood-dripping katanas on the chest, “Slash Gang” across the shoulders on the back.'},
   sizes:['S','M','L','XL','XXL'],soldout:[],link:'',links:{}},
  {id:'cap-black',group:'cap',name:'SG Katana Cap',color:{ja:'ブラック',en:'Black'},hex:'#111',price:0,f:'img/cap-f.webp',b:'img/cap-b.webp',
@@ -351,10 +346,9 @@ var rail=$('railEl'),rw=$('railWrap'),items=[];
 (function(){
  var seq=[0,3,2,1,0,3,2,1,0,3,2,1,0,3,2,1];var html='';
  seq.forEach(function(pi,i){var p=PRODUCTS[pi];
-  html+='<div class="hg g-'+p.group+'" data-p="'+pi+'"><div class="hg-in">'+
-  
+  var hgI=p.hang;html+='<div class="hg g-'+p.group+'" data-p="'+pi+'"><div class="hg-in" style="--iw:'+hgI.w+';--ih:'+hgI.h+';--hx:'+hgI.hx+'">'+
   '<span class="tag"><span>'+(p.price?yen(p.price):'SOON')+'</span></span>'+
-  '<div class="garm"><div class="g3">'+hangBack(p)+'<img src="'+p.f+'" alt="" draggable="false">'+hangFront(p)+'</div></div><button type="button" class="hit" aria-label="'+p.name+' '+t(p.color)+'"></button></div></div>'});
+  '<img class="hang" src="'+hgI.src+'" alt="" draggable="false"><button type="button" class="hit" aria-label="'+p.name+' '+t(p.color)+'"></button></div></div>'});
  rail.innerHTML=html;items=[].slice.call(rail.children);
  var x=0,v=0,drag=false,lx=0,moved=0,minX=0,phase=0;
  function bounds(){minX=Math.min(0,rw.offsetWidth-rail.scrollWidth-40);if(x<minX)x=minX}
@@ -368,9 +362,9 @@ var rail=$('railEl'),rw=$('railWrap'),items=[];
   requestAnimationFrame(step)}
  rw.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;moved=0;v=0;rw.setPointerCapture(e.pointerId)});
  rw.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);x+=dx;v=dx});
- rw.addEventListener('pointerup',function(e){drag=false;if(moved<6){var el=document.elementFromPoint(e.clientX,e.clientY);var g=el&&el.closest('.hit');if(g){var hg=g.closest('.hg');openPd(+hg.dataset.p,'f',hg.querySelector('.garm img'),hg)}}});
+ rw.addEventListener('pointerup',function(e){drag=false;if(moved<6){var el=document.elementFromPoint(e.clientX,e.clientY);var g=el&&el.closest('.hit');if(g){var hg=g.closest('.hg');openPd(+hg.dataset.p,'f',hg.querySelector('.hang'),hg)}}});
  rw.addEventListener('pointercancel',function(){drag=false});
- rw.addEventListener('keydown',function(e){var g=e.target.closest&&e.target.closest('.hit');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();var hg=g.closest('.hg');openPd(+hg.dataset.p,'f',hg.querySelector('.garm img'),hg)}});
+ rw.addEventListener('keydown',function(e){var g=e.target.closest&&e.target.closest('.hit');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();var hg=g.closest('.hg');openPd(+hg.dataset.p,'f',hg.querySelector('.hang'),hg)}});
  rw.addEventListener('focusin',function(e){var hg=e.target.closest&&e.target.closest('.hg');if(!hg)return;var cx=hg.offsetLeft+hg.offsetWidth/2;x=Math.max(minX,Math.min(0,rw.offsetWidth/2-cx-20))});
  addEventListener('resize',bounds);setTimeout(bounds,50);step();
 })();
