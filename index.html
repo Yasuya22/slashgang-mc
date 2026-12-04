@@ -796,7 +796,7 @@ footer .flogo{width:90px;height:auto;display:block;margin:0 auto 10px}
     bgmOn=true;setBtn();
     withTrk(function(){if(!bgmOn||bgmSrc)return;
       bgmGain=ac.createGain();bgmSrc=ac.createBufferSource();bgmSrc.buffer=trkBuf;bgmSrc.loop=true;bgmSrc.connect(bgmGain);bgmGain.connect(ac.destination);
-      var t=ac.currentTime;bgmGain.gain.setValueAtTime(0,t);bgmGain.gain.linearRampToValueAtTime(.4,t+.6);bgmSrc.start(t,0)});
+      var t=ac.currentTime;bgmGain.gain.setValueAtTime(0,t);bgmGain.gain.linearRampToValueAtTime(.26,t+.6);bgmSrc.start(t,0)});
   }
   function stopBGM(){if(!bgmSrc||!AC){bgmOn=false;return}var t=AC.currentTime,s=bgmSrc;bgmGain.gain.cancelScheduledValues(t);bgmGain.gain.setValueAtTime(bgmGain.gain.value,t);bgmGain.gain.linearRampToValueAtTime(0,t+.8);setTimeout(function(){try{s.stop()}catch(e){}},900);bgmSrc=null;bgmOn=false;setBtn()}
   function setBtn(){try{localStorage.setItem('sg_bgm','on')}catch(e){}}
