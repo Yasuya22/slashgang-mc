@@ -425,7 +425,7 @@ footer .flogo{width:90px;height:auto;display:block;margin:0 auto 10px}
   }
   /* ---------- club theme track (theme.mp3): drop lands on the intro impact ---------- */
   var TRK_DROP=18.338,TRK_BAR=2.5262,TRK_LOOP_BARS=16,trkRaw=null,trkBuf=null,trkLoop=null,trkWait=[];
-  try{fetch('theme.mp3').then(function(r){return r.ok?r.arrayBuffer():null}).then(function(b){trkRaw=b;flushTrk()}).catch(function(){})}catch(e){}
+  try{fetch('theme.mp3?v=2').then(function(r){return r.ok?r.arrayBuffer():null}).then(function(b){trkRaw=b;flushTrk()}).catch(function(){})}catch(e){}
   function flushTrk(){if(!trkRaw||!AC||trkBuf)return;var raw=trkRaw;trkRaw=null;
     var done=function(b){trkBuf=b;trkLoop=makeLoop(b);var w=trkWait;trkWait=[];w.forEach(function(f){f()})};
     try{var pr=AC.decodeAudioData(raw,done,function(){});if(pr&&pr.then)pr.then(function(b){if(!trkBuf)done(b)}).catch(function(){})}catch(e){}}
